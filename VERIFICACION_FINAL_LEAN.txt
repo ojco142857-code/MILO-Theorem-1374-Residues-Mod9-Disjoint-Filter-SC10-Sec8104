@@ -1,0 +1,39 @@
+VERIFICACION FORMAL FINAL EN LEAN 4.36.0 + MATHLIB
+===================================================
+Teorema #1374 de MILO (MILO.SC10Mod9.residuos)
+Fuente original: FORMAL_N3/SC10Mod9_8_104.lean (lineas 9-10)
+Fecha de verificacion: 2026-12-30 (America/Bogota, Honda, Tolima, Colombia)
+Toolchain: leanprover/lean4:v4.36.0-rc1
+Ejecucion en serie: LEAN_NUM_THREADS=1, lean -j 1, LEAN_ACTIVOS: 0
+
+1. RESULTADO DE COMPILACION
+---------------------------
+- Teorema1374ResiduosMod9.lean            -> EXIT_CODE = 0
+- Teorema1374ResiduosMod9Verificado.lean  -> EXIT_CODE = 0
+- Huecos (sorry / sorryAx): 0
+- Evaluacion nativa (native_decide / ofReduceBool / trustCompiler): 0 (NO USADO)
+
+2. AXIOMAS CERTIFICADOS (#print axioms)
+---------------------------------------
+- Teorema1374ResiduosMod9Verificado.teorema_1374_residuos:
+    [propext, Classical.choice, Quot.sound]
+- Teorema1374ResiduosMod9Verificado.motor1_imagen_cuadrados_mas_uno_mod9:
+    [propext, Classical.choice, Quot.sound]
+- Teorema1374ResiduosMod9Verificado.motor2_fuerza_tres_dvd_x:
+    [propext, Classical.choice, Quot.sound]
+- Teorema1374ResiduosMod9Verificado.motor3_filtro_completo_sc10:
+    [propext, Classical.choice, Quot.sound]
+- Teorema1374ResiduosMod9Verificado.motor4_maximalidad_y_contraejemplos:
+    [propext, Quot.sound]
+- Teorema1374ResiduosMod9Verificado.teorema_maestro_1374:
+    [propext, Classical.choice, Quot.sound]
+
+3. AUDITORIA ARITMETICA INDEPENDIENTE (SYMPY / PYTHON)
+------------------------------------------------------
+- Verificadas las 54 ternas (x, p, j) in Z/9Z x {4, 7} x {0, 1, 2}, la imagen exacta {1, 2, 5, 8},
+  la consecuencia simultanea j = 0 y 3 | x, el ensamblaje completo del filtro 3 | h en #10 SC
+  y los cuatro testigos de maximalidad p in {1, 2, 5, 8}.
+- PDFs aprobados por compuerta automatica (ALL_OK=True, 4 y 5 paginas, 0 errores, 0 undef,
+  0 Overfull \hbox, 0 pagebreaks, 0 floats, 0 md_bold).
+
+ESTADO: CERTIFICADO AL 100% EN LEAN 4.36.0 + MATHLIB Y SYMPY.

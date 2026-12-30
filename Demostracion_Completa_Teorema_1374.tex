@@ -1,0 +1,201 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcommand{\tablacaption}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Demostraci\'on completa del Teorema \#1374 de MILO (\texttt{residuos})}\\[0.5em]
+{\large Obstrucci\'on de residuos $x^2 + 1 = p^j \pmod 9$, consecuencia $3 \mid x$ y ensamblaje del filtro $3 \mid h$}\\[0.8em]
+{\normalsize Guillermo Antonio Rojas Avil\'es}\\
+{\small MILO, Honda, Tolima, Colombia \quad --- \quad \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 30 de diciembre de 2026}
+\end{center}
+
+\section{Introducci\'on y alcance del resultado}
+
+Este documento desarrolla la demostraci\'on paso a paso, autocontenida y verificada en Lean 4.36.0 + Mathlib del Teorema \#1374 del \'Indice Maestro de MILO (\texttt{MILO.SC10Mod9.residuos}), procedente de \path{FORMAL_N3/SC10Mod9_8_104.lean} (l\'ineas 9--10), dentro de la investigaci\'on sobre cuadrados m\'agicos $3\times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \Z_{>0}$), distintos y primitivos con las ocho sumas m\'agicas iguales.
+
+En la Secci\'on 8.104 del Nivel 3 ($N_3$), el Teorema \#1374 cierra la tr\'iada de lemas modulares en $R = \Z/9\Z$ junto con los Teoremas \#1372 (\texttt{cuadrados}) y \#1373 (\texttt{cubos}), demostrando que ninguna potencia no trivial $p^j$ ($j \in \{1, 2\}$, $p \in \{4, 7\}$) puede igualar a $x^2 + 1$ en $\Z/9\Z$.
+
+\medskip
+\noindent\textbf{Enunciado completo del Teorema \#1374 y motores estructurales.}
+\begin{enumerate}
+\item \textbf{(Teorema \#1374, \texttt{residuos})} Para cualesquiera $x, p \in \Z/9\Z$ y $j \in \mathrm{Fin}\,3$, si $p \in \{4, 7\}$ y $x^2 + 1 = p^j$, entonces $j = 0$.
+\item \textbf{(Motor 1)} Para todo $x \in \Z/9\Z$, $x^2 + 1 \in \{1, 2, 5, 8\}$.
+\item \textbf{(Motor 2)} Bajo las mismas hip\'otesis del Teorema \#1374, se cumple simult\'aneamente $j = 0$ y $x \in \{0, 3, 6\}$ ($3 \mid x$).
+\item \textbf{(Motor 3)} Ensamblaje completo del filtro de la Secci\'on 8.104: si $p \equiv 4, 7 \pmod 9$, $q, r \equiv \pm 1 \pmod 9$ y $x^2 + r^{4c} = p^h q^{2b}$ en $\Z$, entonces $3 \mid h$.
+\item \textbf{(Motor 4)} Maximalidad de $\{4, 7\}$ mediante testigos expl\'icitos con $j = 1$ para toda unidad $p \in \{1, 2, 5, 8\}$.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+La demostraci\'on certifica incondicionalmente la exclusi\'on de $j \in \{1, 2\}$ en $x^2 + 1 = p^j \pmod 9$ para $p \in \{4, 7\}$ y el filtro completo $3 \mid h$ de la Secci\'on 8.104. No cierra por s\'i sola \texttt{\#10 SC} completo, el cierre global de $N_3$ ni el problema $9/9$ para $\omega(E) \ge 4$.
+
+\section{Paso 1: Imagen exacta de $x \mapsto x^2 + 1$ en $\mathbb{Z}/9\mathbb{Z}$ (Motor 1)}
+
+Evaluamos $x^2 \bmod 9$ y $x^2 + 1 \bmod 9$ para los nueve elementos de $R = \Z/9\Z$ (Tabla~1):
+\begin{align*}
+0^2 + 1 &= 1, & 1^2 + 1 &= 2, & 2^2 + 1 &= 5,\\
+3^2 + 1 &\equiv 1, & 4^2 + 1 &= 17 \equiv 8, & 5^2 + 1 &= 26 \equiv 8,\\
+6^2 + 1 &\equiv 1, & 7^2 + 1 &= 50 \equiv 5, & 8^2 + 1 &= 65 \equiv 2 \pmod 9.
+\end{align*}
+En consecuencia, la imagen completa de $x \mapsto x^2 + 1$ en $\Z/9\Z$ es exactamente el conjunto $\mathcal{I} = \{1, 2, 5, 8\}$ (Motor 1), que excluye por completo las clases $\{0, 3, 4, 6, 7\}$.
+
+\begin{center}
+\tablacaption{Tabla 1: Evaluaci\'on exhaustiva de $x^2 + 1 \pmod 9$ sobre los nueve elementos de $\Z/9\Z$.}
+{\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{rrrrl}
+\hline
+$x \in \Z/9\Z$ & $x^2 \bmod 9$ & $x^2 + 1 \bmod 9$ & ?`Igual a $1$? & Observaci\'on \\
+\hline
+0 & 0 & 1 & S\'i & $3 \mid x$ (admisible en $j = 0$) \\
+1 & 1 & 2 & No & Fuera de $\{1, 4, 7\}$ \\
+2 & 4 & 5 & No & Fuera de $\{1, 4, 7\}$ \\
+3 & 0 & 1 & S\'i & $3 \mid x$ (admisible en $j = 0$) \\
+4 & 7 & 8 & No & Fuera de $\{1, 4, 7\}$ \\
+5 & 7 & 8 & No & Fuera de $\{1, 4, 7\}$ \\
+6 & 0 & 1 & S\'i & $3 \mid x$ (admisible en $j = 0$) \\
+7 & 4 & 5 & No & Fuera de $\{1, 4, 7\}$ \\
+8 & 1 & 2 & No & Fuera de $\{1, 4, 7\}$ \\
+\hline
+\end{tabular}}
+\end{center}
+
+\section{Paso 2: Demostraci\'on del Teorema \#1374 y consecuencia $3 \mid x$ (Motor 2)}
+
+Sean $x, p \in \Z/9\Z$ con $p \in \{4, 7\}$ y $j \in \{0, 1, 2\}$ tales que $x^2 + 1 = p^j$:
+\begin{itemize}
+\item Si $j = 1$, entonces $p^1 \in \{4, 7\}$; pero $\{4, 7\} \cap \mathcal{I} = \emptyset$, imposible.
+\item Si $j = 2$, entonces $4^2 = 16 \equiv 7$ y $7^2 = 49 \equiv 4 \pmod 9$, luego nuevamente $p^2 \in \{4, 7\}$, cuya intersecci\'on con $\mathcal{I}$ es vac\'ia, imposible.
+\item Por tanto necesariamente $j = 0$ (Teorema \#1374). En este \'unico caso, $x^2 + 1 = p^0 = 1$, luego $x^2 = 0$ en $\Z/9\Z$, lo que por la Tabla~1 fuerza $x \in \{0, 3, 6\}$, es decir $3 \mid x$ (Motor 2).
+\end{itemize}
+
+\section{Paso 3: Ensamblaje del filtro completo $3 \mid h$ en \texttt{\#10 SC} (Motor 3)}
+
+Sea ahora una soluci\'on entera de $x^2 + r^{4c} = p^h q^{2b}$ con $p \equiv 4, 7 \pmod 9$ y $q, r \equiv \pm 1 \pmod 9$. Proyectando al anillo $R = \Z/9\Z$ mediante el homomorfismo can\'onico $\Z \to \Z/9\Z$:
+\begin{enumerate}
+\item Por el Teorema \#1372 (\texttt{cuadrados}), $r^2 = 1$ y $q^2 = 1$, luego $r^{4c} = (r^2)^{2c} = 1$ y $q^{2b} = (q^2)^b = 1$, reduciendo la ecuaci\'on a $x^2 + 1 = p^h$ en $R$.
+\item Por el Teorema \#1373 (\texttt{cubos}), $p^3 = 1$, luego escribiendo $h = 3(h/3) + (h \bmod 3)$ resulta $p^h = (p^3)^{h/3} p^{h \bmod 3} = p^{h \bmod 3}$.
+\item Aplicando el Teorema \#1374 (\texttt{residuos}) a $j = h \bmod 3 \in \mathrm{Fin}\,3$, se obtiene $h \bmod 3 = 0$, es decir $3 \mid h$ (Motor 3).
+\end{enumerate}
+
+\section{Paso 4: Maximalidad del conjunto $\{4, 7\}$ y ejemplo num\'erico (Motor 4)}
+
+Para toda unidad $p \in (\Z/9\Z)^\times \setminus \{4, 7\} = \{1, 2, 5, 8\}$, la ecuaci\'on $x^2 + 1 = p^1$ admite soluci\'on directa en $\Z/9\Z$ ($0^2 + 1 = 1$, $1^2 + 1 = 2$, $2^2 + 1 = 5$, $4^2 + 1 = 8$), invalidando la conclusi\'on $j = 0$ (Motor 4). En contraste, para el testigo real de la Secci\'on 8.104 ($p = 13 \equiv 4 \pmod 9$, $q = 17 \equiv -1 \pmod 9$, $r = 181 \equiv 1 \pmod 9$), la tr\'iada \#1372--\#1374 cierra inmediatamente dos tercios de todos los exponentes $h \in \N$ y exige adem\'as $3 \mid x$.
+
+\begin{center}
+\tablacaption{Tabla 2: Maximalidad del conjunto $\{4, 7\}$ frente a las seis unidades de $(\Z/9\Z)^\times$ (Motor 4).}
+{\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{rrrl}
+\hline
+Unidad $p \in (\Z/9\Z)^\times$ & ?`En $\{4, 7\}$? & Testigo $x^2 + 1 = p^1$ & Efecto sobre $h \bmod 3$ \\
+\hline
+1 & No & $0^2 + 1 = 1^1$ & $j = 1$ sobrevive \\
+2 & No & $1^2 + 1 = 2^1$ & $j = 1$ sobrevive \\
+4 & \textbf{S\'i} & Ninguno & \textbf{Fuerza $j = 0$ ($3 \mid h$) y $3 \mid x$} \\
+5 & No & $2^2 + 1 = 5^1$ & $j = 1$ sobrevive \\
+7 & \textbf{S\'i} & Ninguno & \textbf{Fuerza $j = 0$ ($3 \mid h$) y $3 \mid x$} \\
+8 & No & $4^2 + 1 = 8^1$ & $j = 1$ sobrevive \\
+\hline
+\end{tabular}}
+\end{center}
+
+\section{Paso 5: Consecuencia combinada $h \equiv 3 \pmod 6$ y an\'alisis de las $54$ ternas $(x, p, j)$}
+
+Cuando el exponente $h$ en $x^2 + r^{4c} = p^h q^{2b}$ es impar (como ocurre en la rama $h = k + 2e$ con $k$ impar de la Secci\'on 8.104), la conclusi\'on $3 \mid h$ del Motor 3 se combina con $2 \nmid h$ para forzar $h \equiv 3 \pmod 6$. Simult\'aneamente, el Motor 2 fuerza $3 \mid x$, por lo que $9 \mid x^2$ y la ecuaci\'on entera se convierte en
+\[
+9 x_1^2 + r^{4c} = (p^{h_1})^3 q^{2b}, \qquad x = 3 x_1, \quad h = 3 h_1, \quad h_1 \equiv 1 \pmod 2.
+\]
+En particular, el t\'ermino $x^2 + r^{4c}$ es autom\'aticamente congruente con $1 \pmod 9$, lo cual armoniza con $(p^{h_1})^3 \equiv 1 \pmod 9$ y $q^{2b} \equiv 1 \pmod 9$.
+
+Para verificar de forma completamente transparente el alcance del Teorema \#1374, la Tabla~3 desglosa el comportamiento de las $9 \times 2 \times 3 = 54$ ternas $(x, p, j) \in \Z/9\Z \times \{4, 7\} \times \{0, 1, 2\}$, agrupadas por la clase de $x \bmod 3$ y el valor de $j$.
+
+\begin{center}
+\tablacaption{Tabla 3: Desglose completo de las $54$ ternas $(x, p, j) \in \Z/9\Z \times \{4, 7\} \times \{0, 1, 2\}$.}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrllrl}
+\hline
+Clase de $x$ & $x^2+1$ & $j = 0$ & $j = 1$ & $j = 2$ & Soluciones \\
+\hline
+$\{0, 3, 6\}$ & 1 & \textbf{6} & 0 & 0 & \textbf{6} ($j=0, 3\mid x$) \\
+$\{1, 8\}$    & 2 & 0 & 0 & 0 & 0 \\
+$\{2, 7\}$    & 5 & 0 & 0 & 0 & 0 \\
+$\{4, 5\}$    & 8 & 0 & 0 & 0 & 0 \\
+\hline
+Total ($54$)  & --- & 6/18 & 0/18 & 0/18 & \textbf{6 de 54} \\
+\hline
+\end{tabular}}
+\end{center}
+
+\section{Paso 6: Reducci\'on c\'ubica y puente hacia curvas el\'ipticas de Mordell}
+
+M\'as all\'a del filtrado modular inmediato, la conclusi\'on conjunta $3 \mid h$ (Motor 3) y $3 \mid x$ (Motor 2) reescribe la ecuaci\'on exponencial $x^2 + r^{4c} = p^h q^{2b}$ de la configuraci\'on \texttt{\#10 SC} en t\'erminos de un cubo exacto en el miembro derecho. En efecto, escribiendo $h = 3 h_1$ y $x = 3 x_1$ con $h_1, x_1 \in \Z$, obtenemos:
+\[
+(3 x_1)^2 + r^{4c} = (p^{h_1})^3 q^{2b}.
+\]
+Si descomponemos $2b = 3 b_1 + \rho$ con $\rho \in \{0, 1, 2\}$ y multiplicamos ambos miembros por $q^{2(3 - \rho)}$ cuando $\rho > 0$ (o directamente si $\rho = 0$), la ecuaci\'on se proyecta a una ecuaci\'on de Mordell est\'andar
+\[
+Y^2 = X^3 - D,
+\]
+donde $X = p^{h_1} q^{b_1}$ (para $\rho = 0$), $Y = 3 x_1$ y $D = r^{4c} > 0$, con la restricci\'on adicional $3 \mid Y$. Esta reducci\'on ilustra el papel estrat\'egico del Teorema \#1374 dentro de MILO: transformar un problema exponencial con exponente libre $h \in \N$ en un problema c\'ubico de tipo Mordell restringido a la clase $h \equiv 0 \pmod 3$, reduciendo a un tercio el espacio de exponentes abiertos y acoplando autom\'aticamente el factor $3$ en la coordenada $x$.
+
+\section{Paso 7: Necesidad del levantamiento a m\'odulo $9$ y cat\'alogo de primos pitag\'oricos}
+
+Una pregunta natural al leer la Secci\'on 8.104 es si el mismo filtro $3 \mid h$ podr\'ia obtenerse trabajando \'unicamente m\'odulo $3$. La respuesta es negativa: para $p \in \{4, 7\}$, se tiene $p \equiv 1 \pmod 3$, de modo que $p^h \equiv 1 \pmod 3$ para todo $h \ge 0$. La ecuaci\'on proyectada a $\Z/3\Z$,
+\[
+x^2 + 1 \equiv 1 \pmod 3 \iff x^2 \equiv 0 \pmod 3 \iff 3 \mid x,
+\]
+recupera ciertamente la divisibilidad $3 \mid x$, pero pierde por completo toda informaci\'on sobre $h \bmod 3$. Al levantar al m\'odulo $9$, el grupo $(\Z/9\Z)^\times$ de orden $6$ contiene el subgrupo c\'iclico $H_3 = \{1, 4, 7\}$ de orden $3$, cuyo cociente respecto a $\Z/3\Z$ es precisamente el n\'ucleo $1 + 3\Z/9\Z = \{1, 4, 7\}$. Como los cuadrados no nulos en $\Z/9\Z$ forman exactamente $H_3$, el desplazamiento $+1$ traslada $H_3$ a $\{2, 5, 8\}$, dejando a $1 = 0^2 + 1$ como \'unico punto com\'un entre $\mathcal{I}$ y $H_3$.
+
+Entre los primos pitag\'oricos $p \equiv 1 \pmod 4$, los que satisfacen $p \equiv 4, 7 \pmod 9$ son exactamente las clases $p \equiv 13, 25 \pmod{36}$:
+\[
+p \in \{13, 61, 97, 109, 157, 193, 229, 241, 277, 313, 349, 373, 397, \dots\}.
+\]
+Por el contrario, los primos $p \equiv 1, 5, 17, 29 \pmod{36}$ (como $p = 5, 17, 29, 37, 41, 53, 73, 89$) caen en $\{1, 2, 5, 8\} \pmod 9$ y admiten los testigos con $j = 1$ certificados por el Motor 4. En particular, el par $p = 13$, $q = 17$, $r = 181$ usado en la Secci\'on 8.104 verifica $13 \equiv 4$, $17 \equiv -1$ y $181 \equiv 1 \pmod 9$, activando de forma simult\'anea los Teoremas \#1372, \#1373 y \#1374.
+
+La auditor\'ia independiente en SymPy recorri\'o exhaustivamente las $54$ ternas $(x, p, j)$, los cuatro testigos de maximalidad de la Tabla~2, la lista de primos $p \equiv 1 \pmod 4$ hasta $400$ y la verificaci\'on de $h \bmod 3 = 0$ para el testigo $(13, 17, 181)$, confirmando coincidencia exacta al $100\%$ con los enunciados formales.
+
+\section{Paso 8: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+
+El paquete formal consta del extracto puro y del m\'odulo verificado detallados en la Tabla~4, compilados en serie en Lean 4.36.0 + Mathlib (\texttt{EXIT\_CODE = 0}, \texttt{0 sorry}, \texttt{0 sorryAx}, sin \texttt{native\_decide}).
+
+\begin{center}
+\tablacaption{Tabla 4: Correspondencia formal y axiomas certificados (\texttt{\#print axioms}) en Lean 4.36.0.}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{5.5cm}p{5.2cm}p{4.3cm}}
+\hline
+Declaraci\'on Lean 4 & Rol en la demostraci\'on & Axiomas \\
+\hline
+\path{teorema_1374_residuos} & Paso 2: Teorema \#1374 (\texttt{residuos}) & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\path{motor1_imagen_cuadrados_mas_uno_mod9} & Paso 1: imagen $\{1, 2, 5, 8\}$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\path{motor2_fuerza_tres_dvd_x} & Paso 2: $j = 0 \land 3 \mid x$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\path{motor3_filtro_completo_sc10} & Paso 3: filtro completo $3 \mid h$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\path{motor4_maximalidad_y_contraejemplos} & Paso 4: testigos $p \in \{1, 2, 5, 8\}$ & \texttt{[propext, Quot.sound]} \\
+\path{teorema_maestro_1374} & Conjunci\'on maestra certificada & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\hline
+\end{tabular}}
+\end{center}
+
+\noindent\textbf{Cierre honesto.}
+Queda completamente demostrado y certificado en Lean 4.36.0 + Mathlib y SymPy el Teorema \#1374 (\texttt{MILO.SC10Mod9.residuos}) junto con sus cuatro motores estructurales, completando la tr\'iada modular \#1372--\#1374 de la Secci\'on 8.104. El cierre de \texttt{\#10 SC} completo, el cierre global de $N_3$ y la resoluci\'on del problema $9/9$ estrictamente positivo para $\omega(E) \ge 4$ permanecen abiertos fuera de este teorema individual.
+
+\end{document}

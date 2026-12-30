@@ -1,0 +1,21 @@
+REGISTRO DE COMPILACION LEAN 4 — Teorema #1374 de MILO
+======================================================
+Fecha: 2026-12-30 (America/Bogota)
+Carpeta: 173_Teorema_1374_Residuos_Mod9_SC10
+Entorno: WSL2 + Lean 4.36.0 + Mathlib (/mnt/f/DEMOSTRACION/MILO_DATOS/Lean/mathlib4)
+Control de nucleos: LEAN_NUM_THREADS=1, -j 1, LEAN_ACTIVOS: 0
+
+Salida exacta de compilacion:
+=== 173_Teorema_1374_Residuos_Mod9_SC10 ===
+Teorema1374ResiduosMod9_EXIT_1=0
+'Teorema1374ResiduosMod9Verificado.teorema_1374_residuos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Teorema1374ResiduosMod9Verificado.motor1_imagen_cuadrados_mas_uno_mod9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Teorema1374ResiduosMod9Verificado.motor2_fuerza_tres_dvd_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Teorema1374ResiduosMod9Verificado.motor3_filtro_completo_sc10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Teorema1374ResiduosMod9Verificado.motor4_maximalidad_y_contraejemplos' depends on axioms: [propext, Quot.sound]
+'Teorema1374ResiduosMod9Verificado.teorema_maestro_1374' depends on axioms: [propext, Classical.choice, Quot.sound]
+Teorema1374ResiduosMod9_EXIT_2=0
